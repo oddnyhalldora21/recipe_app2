@@ -202,8 +202,7 @@ flutter pub get
 
 ## About me
 
-<!-- TODO: fill in name and LinkedIn URL -->
-**[Your Name]**: full stack developer.
+**Oddný Halldóra**: full stack developer.
 
-- LinkedIn: [linkedin.com/in/your-profile](https://www.linkedin.com/in/your-profile)
+- LinkedIn: [linkedin.com/in/oddny-halldora-oddsdottir](https://www.linkedin.com/in/oddny-halldora-oddsdottir/)
 - GitHub: [github.com/oddnyhalldora21](https://github.com/oddnyhalldora21)
