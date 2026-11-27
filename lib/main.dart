@@ -9,10 +9,18 @@ import 'package:google_fonts/google_fonts.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Supabase.initialize(
-    url: 'https://mvlmupvqalbzryjuvdyv.supabase.co',
-    anonKey: 'sb_publishable_WVnNKyhi47jWSbWdM4xgSA_iVkN0Svw',
-  );
+  // Supplied at build time: flutter run --dart-define-from-file=dart_defines.json
+  // (copy dart_defines.example.json to get started; the real file is git-ignored).
+  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  if (supabaseUrl.isEmpty || supabaseAnonKey.isEmpty) {
+    throw StateError(
+      'Missing Supabase config. Run with '
+      '--dart-define-from-file=dart_defines.json (see README).',
+    );
+  }
+
+  await Supabase.initialize(url: supabaseUrl, anonKey: supabaseAnonKey);
 
   runApp(ProviderScope(child: const MyApp()));
 }
